@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký & Đăng nhập Hội Cam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+        :root { --primary: #ff7a00; --primary-dark: #e66a00; --teal: #26a69a; }
+        body { font-family: 'Nunito', sans-serif; background: #f0f4f8; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden;}
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .auth-wrapper { display: flex; width: 900px; max-width: 95%; background: #fff; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); overflow: hidden; animation: fadeUp 0.8s ease-out; position: relative; z-index: 10; }
+
+        .auth-banner { flex: 1; background: linear-gradient(135deg, var(--primary), #ff9d42); color: white; padding: 50px 40px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; transition: 0.5s; }
+        .auth-banner::after { content: '\f290'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; font-size: 300px; color: rgba(255,255,255,0.1); right: -50px; bottom: -50px; transform: rotate(-15deg); }
+        .auth-banner h2 { font-size: 32px; margin-bottom: 15px; z-index: 1; }
+        .auth-banner p { font-size: 16px; line-height: 1.6; z-index: 1; }
+        .auth-banner ul { list-style: none; padding: 0; margin-top: 30px; z-index: 1; position: relative; }
+        .auth-banner li { margin-bottom: 15px; font-weight: 600; }
+        .auth-banner li i { color: #fff; background: rgba(255,255,255,0.2); padding: 8px; border-radius: 50%; margin-right: 10px; }
+
+        .auth-form-container { flex: 1; padding: 50px 40px; position: relative; }
+
+        .form-content { transition: opacity 0.4s ease; animation: fadeInForm 0.4s ease; }
+        @keyframes fadeInForm { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        
+        .form-content h3 { text-align: center; color: #333; font-size: 26px; margin-top: 0; margin-bottom: 30px; }
+        .input-box { position: relative; margin-bottom: 25px; }
+        .input-box i { position: absolute; top: 50%; left: 15px; transform: translateY(-50%); color: #aaa; transition: 0.3s; }
+        .input-box input { width: 100%; padding: 15px 15px 15px 45px; border: 2px solid #eee; border-radius: 10px; box-sizing: border-box; font-size: 15px; font-family: inherit; transition: 0.3s; }
+        .input-box input:focus { border-color: var(--primary); outline: none; }
+        .input-box input:focus + i, .input-box input:valid + i { color: var(--primary); }
+
+        .btn-submit { width: 100%; padding: 15px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.3s; box-shadow: 0 5px 15px rgba(255, 122, 0, 0.3); display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .btn-submit:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-submit.loading { opacity: 0.8; pointer-events: none; transform: none; }
+
+        .switch-link { text-align: center; margin-top: 20px; font-size: 14px; color: #666; }
+        .switch-link a { color: var(--primary); font-weight: bold; text-decoration: none; cursor: pointer; transition: 0.2s; }
+        .switch-link a:hover { text-decoration: underline; }
+
+        .success-message { display: none; text-align: center; opacity: 0; padding-top: 30px; }
+        .success-message.show { display: block; animation: fadeInMsg 0.8s ease forwards; }
+        @keyframes fadeInMsg { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        .success-title { color: var(--primary); font-size: 28px; font-weight: 800; margin: 20px 0 10px 0; }
+        .success-desc { color: #666; font-size: 16px; line-height: 1.6; margin-bottom: 30px; padding: 0 10px; }
+
+        /* Animation Dấu Tick (SVG Checkmark) */
+        .checkmark-circle { stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 2; stroke-miterlimit: 10; stroke: var(--teal); fill: none; animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards; }
+        .checkmark { width: 80px; height: 80px; border-radius: 50%; display: block; stroke-width: 3; stroke: #fff; stroke-miterlimit: 10; margin: 0 auto; box-shadow: inset 0px 0px 0px var(--teal); animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both; }
+        .checkmark-check { transform-origin: 50% 50%; stroke-dasharray: 48; stroke-dashoffset: 48; animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards; }
+        @keyframes stroke { 100% { stroke-dashoffset: 0; } }
+        @keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+        @keyframes fill { 100% { box-shadow: inset 0px 0px 0px 50px var(--teal); } }
+
+        .confetti-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; overflow: hidden; display: none; }
+        .confetti { position: absolute; width: 8px; height: 8px; background-color: var(--primary); opacity: 0; }
+        @keyframes fall { 0% { opacity: 1; top: -10px; transform: translateX(0) rotate(0deg); } 100% { opacity: 0; top: 100%; transform: translateX(20px) rotate(360deg); } }
+
+        @media (max-width: 768px) { .auth-wrapper { flex-direction: column; } .auth-banner { padding: 30px; text-align: center; } }
+    </style>
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="confetti-container" id="confetti"></div>
+
+        <div class="auth-banner" id="authBanner">
+            <h2 id="bannerTitle">Gia nhập Hội Cam</h2>
+            <p id="bannerDesc">Trở thành thành viên để nhận hàng ngàn ưu đãi độc quyền dành riêng cho bạn!</p>
+            <ul>
+                <li><i class="fa-solid fa-truck-fast"></i> Miễn phí vận chuyển toàn quốc</li>
+                <li><i class="fa-solid fa-gift"></i> Quà tặng sinh nhật hấp dẫn</li>
+                <li><i class="fa-solid fa-coins"></i> Tích điểm đổi voucher mỗi ngày</li>
+            </ul>
+        </div>
+        
+        <div class="auth-form-container">
+            
+            <div id="register-content" class="form-content">
+                <h3>Đăng Ký Tài Khoản</h3>
+                <form id="registerForm">
+                    <div class="input-box">
+                        <input type="text" placeholder="Họ và tên của bạn" required>
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" placeholder="Số điện thoại" required>
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" placeholder="Mật khẩu" required>
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <button type="submit" class="btn-submit" id="regSubmitBtn">TẠO TÀI KHOẢN NGAY</button>
+                </form>
+                <p class="switch-link">
+                    Đã có tài khoản? <a id="btnShowLogin">Đăng nhập ngay</a>
+                </p>
+            </div>
+
+            <div id="login-content" class="form-content" style="display: none;">
+                <h3>Đăng Nhập</h3>
+                <form id="loginForm">
+                    <div class="input-box">
+                        <input type="text" placeholder="Số điện thoại / Email" required>
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" placeholder="Mật khẩu" required>
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div style="text-align: right; margin-top: -15px; margin-bottom: 25px;">
+                        <a href="#" style="font-size: 13px; color: #777; text-decoration: none;">Quên mật khẩu?</a>
+                    </div>
+                    <button type="submit" class="btn-submit" id="loginSubmitBtn">ĐĂNG NHẬP</button>
+                </form>
+                <p class="switch-link">
+                    Chưa có tài khoản? <a id="btnShowRegister">Đăng ký thành viên</a>
+                </p>
+            </div>
+
+            <div id="reg-success-content" class="success-message">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+                <h2 class="success-title">Đăng Ký Thành Công!</h2>
+                <p class="success-desc">Tuyệt vời! Chào mừng bạn gia nhập Hội Cam.<br>Vô vàn phần quà và ưu đãi đang chờ đón bạn.</p>
+                <button id="btnFromRegToLogin" class="btn-submit" style="width: 200px; margin: 0 auto;">ĐĂNG NHẬP NGAY</button>
+            </div>
+
+            <div id="login-success-content" class="success-message">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+                <h2 class="success-title">Đăng Nhập Thành Công!</h2>
+                <p class="success-desc">Chào mừng bạn đã trở lại với chúng tôi.<br>Chúc bạn có một trải nghiệm mua sắm thật vui vẻ.</p>
+                <button onclick="window.location.href='topbar.html'" class="btn-submit" style="width: 200px; margin: 0 auto;">TIẾP TỤC MUA SẮM</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Lấy các elements
+        const registerContent = document.getElementById('register-content');
+        const loginContent = document.getElementById('login-content');
+        const regSuccessContent = document.getElementById('reg-success-content');
+        const loginSuccessContent = document.getElementById('login-success-content');
+        
+        const btnShowLogin = document.getElementById('btnShowLogin');
+        const btnShowRegister = document.getElementById('btnShowRegister');
+        const btnFromRegToLogin = document.getElementById('btnFromRegToLogin');
+        
+        const registerForm = document.getElementById('registerForm');
+        const loginForm = document.getElementById('loginForm');
+        
+        const regSubmitBtn = document.getElementById('regSubmitBtn');
+        const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+        const confettiContainer = document.getElementById('confetti');
+        
+        const bannerTitle = document.getElementById('bannerTitle');
+        const bannerDesc = document.getElementById('bannerDesc');
+
+        function createConfetti() {
+            confettiContainer.innerHTML = ''; 
+            confettiContainer.style.display = 'block';
+            const colors = ['#ff7a00', '#26a69a', '#ff9d42', '#ffd54f'];
+            for (let i = 0; i < 40; i++) {
+                let conf = document.createElement('div');
+                conf.classList.add('confetti');
+                conf.style.left = Math.random() * 100 + '%';
+                conf.style.animation = `fall ${Math.random() * 2 + 2}s ease-in-out infinite`;
+                conf.style.animationDelay = Math.random() * 2 + 's';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                if (Math.random() > 0.5) conf.style.borderRadius = '50%';
+                confettiContainer.appendChild(conf);
+            }
+        }
+
+        btnShowLogin.addEventListener('click', () => {
+            registerContent.style.display = 'none';
+            loginContent.style.display = 'block';
+            bannerTitle.innerText = "Chào mừng trở lại";
+            bannerDesc.innerText = "Đăng nhập để theo dõi đơn hàng, lưu sản phẩm yêu thích và nhận ưu đãi.";
+        });
+
+        btnShowRegister.addEventListener('click', () => {
+            loginContent.style.display = 'none';
+            registerContent.style.display = 'block';
+            bannerTitle.innerText = "Gia nhập Hội Cam";
+            bannerDesc.innerText = "Trở thành thành viên để nhận hàng ngàn ưu đãi độc quyền dành riêng cho bạn!";
+        });
+
+        btnFromRegToLogin.addEventListener('click', () => {
+            regSuccessContent.classList.remove('show');
+            regSuccessContent.style.display = 'none';
+            loginContent.style.display = 'block';
+            confettiContainer.style.display = 'none'; // Tắt pháo hoa
+            bannerTitle.innerText = "Chào mừng trở lại";
+            bannerDesc.innerText = "Đăng nhập để theo dõi đơn hàng, lưu sản phẩm yêu thích và nhận ưu đãi.";
+        });
+
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            regSubmitBtn.classList.add('loading');
+            regSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ĐANG XỬ LÝ...';
+
+            setTimeout(() => {
+                registerContent.style.opacity = '0';
+                setTimeout(() => {
+                    registerContent.style.display = 'none';
+                    registerContent.style.opacity = '1';
+                    regSubmitBtn.classList.remove('loading');
+                    regSubmitBtn.innerHTML = 'TẠO TÀI KHOẢN NGAY';
+                    
+                    regSuccessContent.classList.add('show');
+                    createConfetti();
+                }, 400);
+            }, 1500); 
+        });
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            loginSubmitBtn.classList.add('loading');
+            loginSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ĐANG ĐĂNG NHẬP...';
+
+            setTimeout(() => {
+                loginContent.style.opacity = '0';
+                setTimeout(() => {
+                    loginContent.style.display = 'none';
+                    loginContent.style.opacity = '1'; // Reset
+                    loginSubmitBtn.classList.remove('loading');
+                    loginSubmitBtn.innerHTML = 'ĐĂNG NHẬP';
+                    
+                    loginSuccessContent.classList.add('show');
+                    createConfetti();
+                }, 400);
+            }, 1500); 
+        });
+    </script>
+
+</body>
+</html>

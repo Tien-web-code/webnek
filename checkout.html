@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán - Guardian</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #ff7a00;
+      box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.1);
+    }
+
+    .input-field::placeholder {
+      color: #999;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 10px;
+    }
+
+    .radio-option:hover {
+      border-color: #ff7a00;
+      background: #fff9f5;
+    }
+
+    .radio-option input[type="radio"] {
+      cursor: pointer;
+      width: 18px;
+      height: 18px;
+      accent-color: #ff7a00;
+    }
+
+    .radio-option input[type="radio"]:checked ~ .radio-label {
+      font-weight: 600;
+    }
+
+    .radio-option.selected {
+      border-color: #ff7a00;
+      background: #fff9f5;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .order-summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .order-summary-item:last-child {
+      border-bottom: none;
+    }
+
+    .order-summary-item.total {
+      padding: 16px 0;
+      font-weight: 700;
+      font-size: 16px;
+      color: #222;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .order-summary-item.total .price {
+      color: #ff7a00;
+      font-size: 18px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: #ff7a00;
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+      background: #e66000;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+    }
+
+    .btn-primary:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #18b5a4;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+      animation: slideIn 0.3s ease;
+    }
+
+    .toast.error {
+      background: #ef4444;
+    }
+
+    .toast.success {
+      background: #22c55e;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .product-card {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .product-card img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-info h4 {
+      font-weight: 600;
+      font-size: 13px;
+      color: #222;
+      margin-bottom: 4px;
+    }
+
+    .product-info p {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .error-message {
+      color: #ef4444;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .breadcrumb {
+      color: #999;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb a {
+      color: #ff7a00;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .product-card {
+        gap: 8px;
+        padding: 8px;
+      }
+
+      .product-card img {
+        width: 50px;
+        height: 50px;
+      }
+
+      .section-title {
+        font-size: 15px;
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="text-orange-500 hover:text-orange-600 transition" title="Quay về sản phẩm">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </a>
+      <div>
+        <h1 class="font-bold text-gray-900">Thanh toán</h1>
+        <p class="text-xs text-gray-500">Hoàn thành đơn hàng của bạn</p>
+      </div>
+    </div>
+    <div class="text-sm text-gray-600">
+      <span class="material-symbols-outlined inline text-base">verified</span>
+      An toàn & Bảo mật
+    </div>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="max-w-6xl mx-auto px-4 py-3">
+  <div class="breadcrumb">
+    <a href="index.html">Sản phẩm</a> 
+    <span> / </span>
+    <a href="cart.html">Giỏ hàng</a> 
+    <span> / </span>
+    <strong>Thanh toán</strong>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 p-4 pb-10">
+
+  <!-- LEFT: FORM (2 COLUMNS) -->
+  <div class="lg:col-span-2 space-y-6">
+
+    <!-- SECTION 1: SHIPPING INFO -->
+    <div class="bg-white rounded-lg shadow-sm p-6">
+      <h2 class="section-title">
+        <span class="material-symbols-outlined inline mr-2 text-base">location_on</span>
+        Thông tin nhận hàng
+      </h2>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Họ tên *</label>
+          <input 
+            id="customer-name" 
+            type="text" 
+            class="input-field" 
+            placeholder="Ví dụ: Nguyễn Văn A"
+          >
+          <div class="error-message" id="name-error">Vui lòng nhập họ tên</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Số điện thoại *</label>
+            <input 
+              id="customer-phone" 
+              type="tel" 
+              class="input-field" 
+              placeholder="0987654321"
+            >
+            <div class="error-message" id="phone-error">Vui lòng nhập số điện thoại hợp lệ</div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input 
+              id="customer-email" 
+              type="email" 
+              class="input-field" 
+              placeholder="email@example.com"
+            >
+            <div class="error-message" id="email-error">Email không hợp lệ</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Địa chỉ *</label>
+          <input 
+            id="customer-address" 
+            type="text" 
+            class="input-field" 
+            placeholder="Ví dụ: 123 Đường ABC, Phường XYZ, Quận 1, TP.HCM"
+          >
+          <div class="error-message" id="address-error">Vui lòng nhập địa chỉ</div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Ghi chú (tùy chọn)</label>
+          <textarea 
+            id="order-note" 
+            class="input-field" 
+            rows="3" 
+            placeholder="Ví dụ: Giao trong giờ hành chính, để ở phía ngoài cửa..."
+          ></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: SHIPPING METHOD -->
+    <div class="bg-white rounded-lg shadow-sm p-6">
+      <h2 class="section-title">
+        <span class="material-symbols-outlined inline mr-2 text-base">local_shipping</span>
+        Phương thức giao hàng
+      </h2>
+
+      <label class="radio-option" onclick="selectShipping(this, 35000, 'Giao hàng 2H')">
+        <div class="flex items-center gap-3 flex-1">
+          <input type="radio" name="shipping" value="35000" checked>
+          <div class="radio-label">
+            <div class="font-medium">Giao hàng 2H</div>
+            <div class="text-xs text-gray-500">Giao trong 2 giờ (8:00 - 23:00)</div>
+          </div>
+        </div>
+        <span class="font-semibold text-orange-500">35.000đ</span>
+      </label>
+
+      <label class="radio-option" onclick="selectShipping(this, 50000, 'Giao hàng Siêu Tốc')">
+        <div class="flex items-center gap-3 flex-1">
+          <input type="radio" name="shipping" value="50000">
+          <div class="radio-label">
+            <div class="font-medium">Giao hàng Siêu Tốc</div>
+            <div class="text-xs text-gray-500">Giao trong 30 phút (8:00 - 23:00)</div>
+          </div>
+        </div>
+        <span class="font-semibold text-orange-500">50.000đ</span>
+      </label>
+
+      <label class="radio-option" onclick="selectShipping(this, 0, 'Lấy tại cửa hàng')">
+        <div class="flex items-center gap-3 flex-1">
+          <input type="radio" name="shipping" value="0">
+          <div class="radio-label">
+            <div class="font-medium">Lấy tại cửa hàng</div>
+            <div class="text-xs text-gray-500">Lấy hàng tại Guardian (346 Bến Vân Đồn)</div>
+          </div>
+        </div>
+        <span class="font-semibold text-green-500">MIỄN PHÍ</span>
+      </label>
+    </div>
+
+    <!-- SECTION 3: PAYMENT METHOD -->
+    <div class="bg-white rounded-lg shadow-sm p-6">
+      <h2 class="section-title">
+        <span class="material-symbols-outlined inline mr-2 text-base">payment</span>
+        Phương thức thanh toán
+      </h2>
+
+      <label class="radio-option selected" onclick="selectPayment(this, 'cod')">
+        <div class="flex items-center gap-3 flex-1">
+          <input type="radio" name="payment" value="cod" checked>
+          <div class="radio-label">
+            <div class="font-medium">Thanh toán khi nhận hàng (COD)</div>
+            <div class="text-xs text-gray-500">Không mất phí, nhanh và tiện lợi</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-green-500">check_circle</span>
+      </label>
+
+      <label class="radio-option" onclick="selectPayment(this, 'bank')">
+        <div class="flex items-center gap-3 flex-1">
+          <input type="radio" name="payment" value="bank">
+          <div class="radio-label">
+            <div class="font-medium">Chuyển khoản ngân hàng</div>
+            <div class="text-xs text-gray-500">An toàn, bảo mật 100%</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined">account_balance</span>
+      </label>
+
+      <label class="radio-option" onclick="selectPayment(this, 'wallet')">
+        <div class="flex items-center gap-3 flex-1">
+          <input type="radio" name="payment" value="wallet">
+          <div class="radio-label">
+            <div class="font-medium">Ví điện tử (Momo, ZaloPay)</div>
+            <div class="text-xs text-gray-500">Thanh toán trực tuyến qua ứng dụng</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined">account_balance_wallet</span>
+      </label>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: ORDER SUMMARY (1 COLUMN) -->
+  <div class="lg:col-span-1">
+    <div class="bg-white rounded-lg shadow-sm p-6 sticky top-24">
+      <h2 class="section-title">Đơn hàng của bạn</h2>
+
+      <!-- Product Info -->
+      <div id="product-summary" class="space-y-2 mb-4">
+        <!-- Will be filled by JS -->
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-gray-200 my-4"></div>
+
+      <!-- Price Breakdown -->
+      <div class="space-y-3 mb-4">
+        <div class="order-summary-item">
+          <span>Tạm tính</span>
+          <span id="subtotal">0đ</span>
+        </div>
+
+        <div class="order-summary-item">
+          <span>Phí giao hàng</span>
+          <span id="shipping-fee">35.000đ</span>
+        </div>
+
+        <div class="order-summary-item">
+          <span>Khuyến mãi</span>
+          <span id="discount" class="text-red-500">-0đ</span>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t-2 border-gray-300 my-4"></div>
+
+      <!-- Total -->
+      <div class="order-summary-item total">
+        <span>Tổng cộng</span>
+        <span class="price" id="total">0đ</span>
+      </div>
+
+      <!-- Promo Code -->
+      <div class="mt-4 mb-4">
+        <div class="flex gap-2">
+          <input 
+            id="promo-code" 
+            type="text" 
+            class="input-field flex-1" 
+            placeholder="Mã khuyến mãi"
+          >
+          <button 
+            class="px-4 bg-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-300 transition"
+            onclick="applyPromo()"
+          >
+            Áp dụng
+          </button>
+        </div>
+      </div>
+
+      <!-- Order Button -->
+      <button 
+        id="order-btn"
+        class="btn-primary" 
+        onclick="handleOrder()"
+      >
+        <span class="material-symbols-outlined inline mr-2" style="font-size: 18px;">shopping_cart</span>
+        ĐẶT HÀNG NGAY
+      </button>
+
+      <!-- Trust Badges -->
+      <div class="mt-6 pt-4 border-t border-gray-200 space-y-2 text-xs text-gray-600">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm text-green-500">verified_user</span>
+          <span>100% sản phẩm chính hãng</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm text-green-500">policy</span>
+          <span>Đổi trả trong 30 ngày</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm text-green-500">headset_mic</span>
+          <span>Hỗ trợ 24/7 tại 19004449</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- SCRIPT -->
+<script>
+// ============================================
+// STATE MANAGEMENT
+// ============================================
+
+let orderState = {
+  shippingCost: 35000,
+  shippingMethod: 'Giao hàng 2H',
+  paymentMethod: 'cod',
+  discount: 0,
+  promoCode: null
+};
+
+const PROMO_CODES = {
+  'G15-SCL0426': { discount: 15000, description: 'Giảm 15k' },
+  'G-XINCHAO': { discount: 0.1, percentage: true, description: 'Giảm 10%' },
+  'VC10-060426': { discount: 10000, description: 'Giảm 10k' }
+};
+
+// ============================================
+// GET CART DATA - FIX CONFLICT
+// ============================================
+
+function getCartData() {
+  const buyNowProduct = localStorage.getItem('buyNowProduct');
+  if (buyNowProduct) {
+    try {
+      const product = JSON.parse(buyNowProduct);
+      return [product];
+    } catch (e) {
+      console.error('Invalid buyNowProduct data');
+    }
+  }
+
+  try {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    return cart.length > 0 ? cart : [];
+  } catch (e) {
+    console.error('Invalid cart data');
+    return [];
+  }
+}
+
+// ============================================
+// UTILITY FUNCTIONS
+// ============================================
+
+const formatPrice = (price) => {
+  return new Intl.NumberFormat('vi-VN', {
+    style: 'currency',
+    currency: 'VND'
+  }).format(price);
+};
+
+const showToast = (message, type = 'success') => {
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  
+  setTimeout(() => {
+    toast.style.animation = 'slideOut 0.3s ease forwards';
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+};
+
+// ============================================
+// UI INITIALIZATION - DISPLAY ALL PRODUCTS
+// ============================================
+
+function initializeOrder() {
+  const products = getCartData();
+  
+  if (products.length === 0) {
+    showToast('Giỏ hàng trống! Vui lòng thêm sản phẩm', 'error');
+    setTimeout(() => {
+      window.location.href = 'index.html';
+    }, 2000);
+    return;
+  }
+
+  const productSummary = document.getElementById('product-summary');
+  productSummary.innerHTML = '';
+
+  let subtotal = 0;
+
+  products.forEach((product, index) => {
+    const itemSubtotal = product.price * product.quantity;
+    subtotal += itemSubtotal;
+
+    const productCard = document.createElement('div');
+    productCard.className = 'product-card';
+    productCard.innerHTML = `
+      <img src="${product.image}" alt="${product.name}">
+      <div class="product-info flex-1">
+        <h4>${product.name}</h4>
+        <p><strong>Phân loại:</strong> ${product.variant}</p>
+        <p><strong>Số lượng:</strong> ${product.quantity}</p>
+        <p><strong>Giá:</strong> ${formatPrice(product.price)}</p>
+      </div>
+      <div style="text-align: right; min-width: 80px;">
+        <div style="font-weight: 700; color: #ff7a00; font-size: 14px;">${formatPrice(itemSubtotal)}</div>
+      </div>
+    `;
+
+    productSummary.appendChild(productCard);
+  });
+
+  if (products.length > 1) {
+    const separator = document.createElement('div');
+    separator.style.borderTop = '2px solid #f0f0f0';
+    separator.style.margin = '12px 0';
+    separator.style.padding = '12px 0';
+    separator.style.fontWeight = '700';
+    separator.style.display = 'flex';
+    separator.style.justifyContent = 'space-between';
+    separator.innerHTML = `
+      <span>Tổng ${products.length} sản phẩm</span>
+      <span style="color: #ff7a00;">${formatPrice(subtotal)}</span>
+    `;
+    productSummary.appendChild(separator);
+  }
+
+  updatePrices(subtotal);
+}
+
+function updatePrices(subtotal) {
+  const shippingCost = orderState.shippingCost;
+  const discount = orderState.discount;
+  const total = subtotal + shippingCost - discount;
+
+  document.getElementById('subtotal').textContent = formatPrice(subtotal);
+  document.getElementById('shipping-fee').textContent = formatPrice(shippingCost);
+  document.getElementById('discount').textContent = `-${formatPrice(discount)}`;
+  document.getElementById('total').textContent = formatPrice(Math.max(0, total));
+}
+
+// ============================================
+// SHIPPING SELECTION
+// ============================================
+
+function selectShipping(element, cost, method) {
+  orderState.shippingCost = cost;
+  orderState.shippingMethod = method;
+
+  document.querySelectorAll('.radio-option').forEach(opt => {
+    opt.classList.remove('selected');
+  });
+  element.classList.add('selected');
+
+  const products = getCartData();
+  const subtotal = products.reduce((sum, product) => sum + product.price * product.quantity, 0);
+  updatePrices(subtotal);
+
+  showToast(`Đã chọn: ${method}`, 'success');
+}
+
+// ============================================
+// PAYMENT SELECTION
+// ============================================
+
+function selectPayment(element, method) {
+  orderState.paymentMethod = method;
+  
+  document.querySelectorAll('.radio-option').forEach(opt => {
+    if (opt.contains(element)) {
+      opt.classList.add('selected');
+    } else {
+      opt.classList.remove('selected');
+    }
+  });
+}
+
+// ============================================
+// VALIDATION
+// ============================================
+
+function validateForm() {
+  const name = document.getElementById('customer-name').value.trim();
+  const phone = document.getElementById('customer-phone').value.trim();
+  const email = document.getElementById('customer-email').value.trim();
+  const address = document.getElementById('customer-address').value.trim();
+
+  let isValid = true;
+
+  if (!name) {
+    document.getElementById('name-error').classList.add('show');
+    isValid = false;
+  } else {
+    document.getElementById('name-error').classList.remove('show');
+  }
+
+  const phoneRegex = /^0[0-9]{9}$/;
+  if (!phone || !phoneRegex.test(phone)) {
+    document.getElementById('phone-error').classList.add('show');
+    isValid = false;
+  } else {
+    document.getElementById('phone-error').classList.remove('show');
+  }
+
+  if (email && !email.includes('@')) {
+    document.getElementById('email-error').classList.add('show');
+    isValid = false;
+  } else {
+    document.getElementById('email-error').classList.remove('show');
+  }
+
+  if (!address) {
+    document.getElementById('address-error').classList.add('show');
+    isValid = false;
+  } else {
+    document.getElementById('address-error').classList.remove('show');
+  }
+
+  return isValid;
+}
+
+// ============================================
+// PROMO CODE
+// ============================================
+
+function applyPromo() {
+  const code = document.getElementById('promo-code').value.trim().toUpperCase();
+  
+  if (!code) {
+    showToast('Vui lòng nhập mã khuyến mãi', 'error');
+    return;
+  }
+
+  if (!PROMO_CODES[code]) {
+    showToast('Mã khuyến mãi không hợp lệ', 'error');
+    return;
+  }
+
+  const promo = PROMO_CODES[code];
+  const products = getCartData();
+  const subtotal = products.reduce((sum, product) => sum + product.price * product.quantity, 0);
+
+  if (promo.percentage) {
+    orderState.discount = Math.floor(subtotal * promo.discount);
+  } else {
+    orderState.discount = promo.discount;
+  }
+
+  orderState.promoCode = code;
+  updatePrices(subtotal);
+  showToast(`Áp dụng thành công: ${promo.description}`, 'success');
+}
+
+// ============================================
+// ORDER PROCESSING - CLEAR BOTH
+// ============================================
+
+async function handleOrder() {
+  if (!validateForm()) {
+    showToast('Vui lòng kiểm tra lại thông tin', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('order-btn');
+  btn.disabled = true;
+  btn.textContent = 'Đang xử lý...';
+
+  setTimeout(() => {
+    const products = getCartData();
+    const subtotal = products.reduce((sum, product) => sum + product.price * product.quantity, 0);
+
+    const orderData = {
+      id: 'ORD-' + Date.now(),
+      customer: {
+        name: document.getElementById('customer-name').value,
+        phone: document.getElementById('customer-phone').value,
+        email: document.getElementById('customer-email').value,
+        address: document.getElementById('customer-address').value
+      },
+      shipping: orderState.shippingMethod,
+      payment: orderState.paymentMethod,
+      note: document.getElementById('order-note').value,
+      promoCode: orderState.promoCode,
+      products: products,
+      costs: {
+        subtotal: subtotal,
+        shipping: orderState.shippingCost,
+        discount: orderState.discount,
+        total: subtotal + orderState.shippingCost - orderState.discount
+      },
+      createdAt: new Date().toISOString()
+    };
+
+    localStorage.setItem('lastOrder', JSON.stringify(orderData));
+
+    localStorage.removeItem('buyNowProduct');
+    localStorage.removeItem('cart');
+    localStorage.removeItem('orderData');
+
+    showToast('✓ Đặt hàng thành công! Chúng tôi sẽ liên hệ bạn sớm.', 'success');
+
+    setTimeout(() => {
+      window.location.href = 'order-success.html?id=' + orderData.id;
+    }, 2000);
+  }, 1500);
+}
+
+// ============================================
+// INITIALIZE ON PAGE LOAD
+// ============================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  initializeOrder();
+
+  const savedInfo = JSON.parse(localStorage.getItem('customerInfo') || '{}');
+  if (savedInfo.name) {
+    document.getElementById('customer-name').value = savedInfo.name;
+    document.getElementById('customer-phone').value = savedInfo.phone || '';
+    document.getElementById('customer-address').value = savedInfo.address || '';
+    document.getElementById('customer-email').value = savedInfo.email || '';
+  }
+
+  ['customer-name', 'customer-phone', 'customer-address', 'customer-email'].forEach(id => {
+    document.getElementById(id).addEventListener('blur', () => {
+      localStorage.setItem('customerInfo', JSON.stringify({
+        name: document.getElementById('customer-name').value,
+        phone: document.getElementById('customer-phone').value,
+        address: document.getElementById('customer-address').value,
+        email: document.getElementById('customer-email').value
+      }));
+    });
+  });
+});
+</script>
+
+</body>
+</html>

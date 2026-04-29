@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Menu Hoàn Chỉnh Toàn Diện</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ================= CÀI ĐẶT CHUNG ================= */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f5f5f5; }
+        :root {
+            --orange-main: #ff6600; /* Màu cam chuẩn */
+            --bg-sidebar: #f7f7f7;
+            --text-dark: #333;
+            --text-light: #555;
+            --border-line: #eaeaea;
+        }
+
+        /* ================= THANH MENU CAM CHÍNH ================= */
+        .header-nav {
+            background-color: var(--orange-main);
+            height: 48px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-container {
+            width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* Dàn đều các mục */
+            position: relative; /* Chuẩn để thả Mega Menu */
+        }
+
+        /* Gói từng nút. Nút nào có Mega Menu thì position: static. Nút menu nhỏ thì position: relative */
+        .nav-item-wrap { height: 100%; display: flex; align-items: center; cursor: pointer; }
+        .nav-item-wrap.has-mega { position: static; }
+        .nav-item-wrap.has-simple { position: relative; }
+
+        .nav-item {
+            color: #fff; text-decoration: none; font-weight: bold; font-size: 14px;
+            padding: 0 15px; height: 100%; display: flex; align-items: center; text-transform: uppercase;
+            transition: 0.2s; gap: 6px;
+        }
+        .nav-item:hover { color: #ffe0b2; }
+        .nav-item i { font-size: 15px; }
+
+        /* ================= 1. BẢNG MEGA MENU (DANH MỤC) ================= */
+        .mega-menu {
+            position: absolute; top: 48px; left: 0; width: 100%;
+            background-color: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex; min-height: 450px; visibility: hidden; opacity: 0; transition: 0.2s; z-index: 1000;
+            border: 1px solid var(--border-line); border-top: none;
+        }
+        .nav-item-wrap.has-mega:hover .mega-menu { visibility: visible; opacity: 1; }
+
+        /* Cột Sidebar Trái Mega Menu */
+        .mega-sidebar { width: 240px; background-color: var(--bg-sidebar); border-right: 1px solid var(--border-line); }
+        .mega-sidebar ul { list-style: none; padding: 0; margin: 0; }
+        .mega-tab { padding: 12px 20px; font-size: 14px; color: var(--text-dark); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-line); }
+        .mega-tab i { font-size: 12px; color: transparent; }
+        .mega-tab:hover, .mega-tab.active { background-color: #fff; color: var(--orange-main); font-weight: bold; }
+        .mega-tab:hover i, .mega-tab.active i { color: var(--orange-main); }
+
+        /* Cột Phải Mega Menu */
+        .mega-content { flex: 1; padding: 20px 30px; background-color: #fff; }
+        .mega-pane { display: none; }
+        .mega-pane.active { display: block; animation: fadeIn 0.3s; }
+        .mega-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px; align-items: start; }
+        .menu-group { margin-bottom: 25px; }
+        .menu-group h4 { font-size: 13px; font-weight: bold; color: #000; text-transform: uppercase; margin: 0 0 12px 0; }
+        .menu-group ul { list-style: none; padding: 0; margin: 0; }
+        .menu-group li { margin-bottom: 10px; }
+        .menu-group a { text-decoration: none; color: var(--text-light); font-size: 13px; }
+        .menu-group a:hover { color: var(--orange-main); }
+
+        /* ================= 2. MENU THẢ XUỐNG NHỎ (CÁC MỤC CÒN LẠI) ================= */
+        .simple-dropdown {
+            position: absolute; top: 48px; left: 0; min-width: 200px;
+            background: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            visibility: hidden; opacity: 0; transition: 0.2s; z-index: 999;
+            border: 1px solid var(--border-line); border-top: none;
+        }
+        .nav-item-wrap.has-simple:hover .simple-dropdown { visibility: visible; opacity: 1; }
+        .simple-dropdown ul { list-style: none; padding: 0; margin: 0; }
+        .simple-dropdown li { border-bottom: 1px solid var(--border-line); }
+        .simple-dropdown li:last-child { border-bottom: none; }
+        .simple-dropdown a { display: block; padding: 12px 15px; color: var(--text-dark); text-decoration: none; font-size: 13px; font-weight: normal; }
+        .simple-dropdown a:hover { color: var(--orange-main); background-color: #fff9f5; padding-left: 20px; transition: 0.2s; }
+
+        /* Form Tra Cứu Đơn Hàng */
+        .order-form { padding: 15px; min-width: 250px; right: 0; left: auto; }
+        .order-form input { width: 100%; padding: 8px 10px; margin-bottom: 10px; border: 1px solid #ccc; box-sizing: border-box; outline: none; font-size: 13px;}
+        .order-form input:focus { border-color: var(--orange-main); }
+        .order-form button { width: 100%; padding: 10px; background-color: var(--orange-main); color: #fff; border: none; font-weight: bold; cursor: pointer; }
+        .order-form button:hover { background-color: #e65c00; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <header class="header-nav">
+        <div class="nav-container">
+            
+            <div class="nav-item-wrap has-mega">
+                <a class="nav-item"><i class="fa-solid fa-bars"></i> DANH MỤC</a>
+                
+                <div class="mega-menu">
+                    <div class="mega-sidebar">
+                        <ul>
+                            <li class="mega-tab" data-target="m-doc-quyen">Độc quyền Guardian <i class="fa-solid fa-chevron-right"></i></li>
+                            <li class="mega-tab" data-target="m-da-mat">Chăm sóc da mặt <i class="fa-solid fa-chevron-right"></i></li>
+                            <li class="mega-tab active" data-target="m-trang-diem">Trang điểm <i class="fa-solid fa-chevron-right"></i></li>
+                            <li class="mega-tab" data-target="m-co-the">Chăm sóc cơ thể <i class="fa-solid fa-chevron-right"></i></li>
+                            <li class="mega-tab" data-target="m-suc-khoe">Chăm sóc sức khỏe <i class="fa-solid fa-chevron-right"></i></li>
+                        </ul>
+                    </div>
+
+                    <div class="mega-content">
+                        <div id="m-trang-diem" class="mega-pane active">
+                            <div class="mega-grid">
+                                <div class="menu-group">
+                                    <h4>MẶT</h4>
+                                    <ul><li><a href="#">Kem nền - BB Cream</a></li><li><a href="#">Phấn nền - Phấn phủ</a></li><li><a href="#">Cushion - Phấn nước</a></li><li><a href="#">Che khuyết điểm</a></li></ul>
+                                </div>
+                                <div class="menu-group"><h4>MÔI</h4><ul><li><a href="#">Son môi</a></li><li><a href="#">Son dưỡng</a></li></ul></div>
+                                <div class="menu-group"><h4>MẮT</h4><ul><li><a href="#">Kẻ mắt - Eyeliner</a></li><li><a href="#">Phấn mắt</a></li><li><a href="#">Chì kẻ mày</a></li><li><a href="#">Mascara</a></li></ul></div>
+                                <div class="menu-group"><h4>PHỤ KIỆN</h4><ul><li><a href="#">Cọ trang điểm</a></li><li><a href="#">Bông mút trang điểm</a></li></ul></div>
+                            </div>
+                        </div>
+
+                        <div id="m-da-mat" class="mega-pane">
+                            <div class="mega-grid">
+                                <div class="menu-group"><h4>LÀM SẠCH</h4><ul><li><a href="#">Tẩy trang</a></li><li><a href="#">Sữa rửa mặt</a></li><li><a href="#">Tẩy tế bào chết</a></li></ul></div>
+                                <div class="menu-group"><h4>DƯỠNG DA</h4><ul><li><a href="#">Toner - Nước hoa hồng</a></li><li><a href="#">Serum</a></li><li><a href="#">Kem dưỡng</a></li></ul></div>
+                            </div>
+                        </div>
+
+                        <div id="m-doc-quyen" class="mega-pane"><div class="menu-group"><h4>Độc quyền Guardian đang cập nhật...</h4></div></div>
+                        <div id="m-co-the" class="mega-pane"><div class="menu-group"><h4>Chăm sóc cơ thể đang cập nhật...</h4></div></div>
+                        <div id="m-suc-khoe" class="mega-pane"><div class="menu-group"><h4>Chăm sóc sức khỏe đang cập nhật...</h4></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-item-wrap has-simple">
+                <a class="nav-item">SẢN PHẨM MỚI <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                <div class="simple-dropdown">
+                    <ul>
+                        <li><a href="#">Sản phẩm làm đẹp mới</a></li>
+                        <li><a href="#">Hàng ngoại nhập</a></li>
+                        <li><a href="#">Thực phẩm chức năng mới</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nav-item-wrap has-simple">
+                <a class="nav-item">🔥 KHUYẾN MÃI HOT 🔥</a>
+                <div class="simple-dropdown">
+                    <ul>
+                        <li><a href="#">Flash Sale Giờ Vàng</a></li>
+                        <li><a href="#">Mua 1 Tặng 1</a></li>
+                        <li><a href="#">Giảm giá lên đến 50%</a></li>
+                        <li><a href="#">Kho Voucher</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nav-item-wrap has-simple">
+                <a class="nav-item">CHĂM SÓC DA <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                <div class="simple-dropdown">
+                    <ul>
+                        <li><a href="#">Sữa rửa mặt</a></li>
+                        <li><a href="#">Toner / Nước hoa hồng</a></li>
+                        <li><a href="#">Serum đặc trị</a></li>
+                        <li><a href="#">Kem dưỡng ẩm</a></li>
+                        <li><a href="#">Kem chống nắng</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nav-item-wrap has-simple">
+                <a class="nav-item">TRANG ĐIỂM <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                <div class="simple-dropdown">
+                    <ul>
+                        <li><a href="#">Trang điểm Mặt</a></li>
+                        <li><a href="#">Trang điểm Mắt</a></li>
+                        <li><a href="#">Trang điểm Môi</a></li>
+                        <li><a href="#">Dụng cụ trang điểm</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nav-item-wrap has-simple">
+                <a class="nav-item">TRA CỨU ĐƠN HÀNG</a>
+                <div class="simple-dropdown order-form">
+                    <div style="font-size: 14px; font-weight: bold; margin-bottom: 12px; color: var(--text-dark);">Theo Dõi Đơn Hàng</div>
+                    <input type="text" placeholder="Nhập mã đơn hàng...">
+                    <input type="text" placeholder="Nhập số điện thoại...">
+                    <button><i class="fa-solid fa-magnifying-glass"></i> KIỂM TRA NGAY</button>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <script>
+        const megaTabs = document.querySelectorAll('.mega-tab');
+        const megaPanes = document.querySelectorAll('.mega-pane');
+
+        megaTabs.forEach(tab => {
+            tab.addEventListener('mouseenter', function() {
+                megaTabs.forEach(t => t.classList.remove('active'));
+                megaPanes.forEach(p => p.classList.remove('active'));
+                
+                this.classList.add('active');
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

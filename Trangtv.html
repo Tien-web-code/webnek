@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Giới Thiệu</title>
+<link rel="stylesheet" type="text/css" href="topbar.css" /> 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="top-bar-content">
+        IP25K - GIẢM NGAY 25K CHO ĐƠN HÀNG 99K &nbsp;&nbsp;&nbsp;&nbsp;
+        NHẬP MÃ T04FREESHIP20K - GIẢM NGAY 20K
+    </div>
+</div>
+<div class="header">
+
+    <!-- MENU TRÊN -->
+    <div class="header-top">
+        <a href="https://play.google.com/store/apps/details?id=vn.com.guardian" target="_blank">Tải App Ngay</a>
+        <a href="https://www.guardian.com.vn/sales/guest/form/" target="_blank">Tra cứu đơn hàng</a>
+        <a href="https://www.guardian.com.vn/he-thong-cua-hang/" target="_blank">Hệ thống cửa hàng</a>
+        <a href="https://www.guardian.com.vn/blogs/leaflet/cam-nang-mua-sam-guardian" target="_blank">Cẩm nang mua sắm</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="header-main">
+
+        <!-- LOGO -->
+        <div class="logo">
+    <img src="../images/LOGO3.png" alt="logo">
+</div>
+   
+
+
+        <!-- SEARCH -->
+<style>
+            /* CSS Giao diện Menu thả xuống (Giữ nguyên form đẹp) */
+            .search-box { position: relative; }
+            .search-dropdown { display: none; position: absolute; top: 110%; left: 0; width: 600px; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); padding: 20px; z-index: 9999; text-align: left; font-family: Arial, sans-serif; }
+            .search-dropdown h4 { font-size: 13px; font-weight: 800; margin: 0 0 12px 0; color: #000; text-transform: uppercase; }
+            
+            .suggested-keywords ul { list-style: none; padding: 0; margin: 0; }
+            .suggested-keywords a { color: #333; text-decoration: none; font-size: 14px; display: block; margin-bottom: 10px; transition: 0.2s;}
+            .suggested-keywords a:hover { color: #ff6b00; padding-left: 5px; }
+
+            .search-product-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+            .search-product-item { display: flex; align-items: center; gap: 15px; text-decoration: none; color: #333; padding: 8px; border-radius: 8px; transition: 0.2s; }
+            .search-product-item:hover { background: #fdf5f0; }
+            .search-product-item img { width: 60px; height: 60px; object-fit: contain; border: 1px solid #eee; border-radius: 5px; }
+            .search-sp-name { font-size: 13px; margin-bottom: 5px; font-weight: 500;}
+            .search-price-new { color: #ee2624; font-weight: bold; font-size: 14px;}
+            .search-price-old { color: #999; text-decoration: line-through; font-size: 11px; margin: 0 5px; }
+            .search-discount { background: #ee2624; color: white; padding: 2px 5px; border-radius: 4px; font-size: 10px; font-weight: bold; }
+
+            .search-brand-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+            .search-brand-tag { background: #f5f5f5; color: #555; padding: 6px 15px; border-radius: 20px; text-decoration: none; font-size: 12px; font-weight: bold; transition: 0.2s; }
+            .search-brand-tag:hover { background: #e0e0e0; color: #000; }
+        </style>
+
+        <div class="search-box position-relative">
+            <i class="fa fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm cần tìm..." autocomplete="off">
+            
+            <div id="searchDropdown" class="search-dropdown">
+                <div id="boxSP">
+                    <h4>TỪ KHÓA GỢI Ý</h4><ul id="listTuKhoa" style="margin-bottom: 20px;"></ul>
+                    <h4>SẢN PHẨM LIÊN QUAN</h4><div id="listSanPham" class="search-product-list"></div>
+                </div>
+                <div id="boxTH">
+                    <h4>THƯƠNG HIỆU NỔI BẬT</h4><div id="listThuongHieu" class="search-brand-tags"></div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('searchInput');
+            const drop = document.getElementById('searchDropdown');
+            const boxSP = document.getElementById('boxSP');
+            const boxTH = document.getElementById('boxTH');
+
+            // 1. DATA NGẮN GỌN
+            const dataSP = [
+                { id: "sữa rửa mặt", ten: "Sữa Rửa Mặt Cerave Cho Da Dầu", link: "112.html", img: "https://www.guardian.com.vn/media/catalog/product/cache/30b2b44eba57cd45fd3ef9287600968e/g/d/gdn_mt-67.png", gia: "350,000đ", cu: "400,000đ", sale: "-12%" },
+                { id: "son môi", ten: "Son Môi MAC Vỏ Đạn Cổ Điển", link: "115.html", img: "../images/SP2.1.jpg", gia: "550,000đ", cu: "650,000đ", sale: "-15%" },
+                { id: "kem chống nắng", ten: "Kem Chống Nắng Sunplay", link: "102.html", img: "https://www.guardian.com.vn/media/catalog/product/cache/30b2b44eba57cd45fd3ef9287600968e/3/0/3016733_2_.png", gia: "169,000đ", cu: "234,000đ", sale: "-28%" },
+                { id: "Viên Uống Tinh Dầu Hoa Anh Thảo", ten: "Viên Uống Tinh Dầu Hoa Anh Thảo", link: "111.html", img: "https://www.guardian.com.vn/media/catalog/product/cache/30b2b44eba57cd45fd3ef9287600968e/4/b/4bc2d02c51046d467d65333541a33056dac0940686e354f7dcf5ae7995a242ce.jpeg", gia: "350,000đ", cu: "400,000đ", sale: "-12%" }
+            ];
+            const dataTH = [
+                { ten: "SUNPLAY", link: "thuong-hieu-sunplay.html" },
+                { ten: "CERAVE", link: "thuong-hieu-cerave.html" }
+            ];
+
+            // 2. XỬ LÝ GÕ PHÍM (Viết gộp siêu ngắn)
+            input.addEventListener('input', (e) => {
+                const val = e.target.value.trim().toLowerCase();
+                if (!val) return drop.style.display = 'none'; // Rỗng thì ẩn luôn
+
+                // Lọc dữ liệu bắt đầu bằng chữ vừa gõ
+                const locSP = dataSP.filter(sp => sp.id.startsWith(val) || sp.ten.toLowerCase().startsWith(val));
+                const locTH = dataTH.filter(th => th.ten.toLowerCase().startsWith(val));
+
+                if (!locSP.length && !locTH.length) return drop.style.display = 'none'; // Không có gì thì ẩn
+                
+                drop.style.display = 'block';
+
+                // Vẽ HTML Sản phẩm (Dùng map.join cực nhanh)
+                boxSP.style.display = locSP.length ? 'block' : 'none';
+                document.getElementById('listTuKhoa').innerHTML = locSP.map(sp => `<li><a href="${sp.link}">${sp.ten}</a></li>`).join('');
+                document.getElementById('listSanPham').innerHTML = locSP.map(sp => `
+                    <a href="${sp.link}" class="search-product-item">
+                        <img src="${sp.img}"><div class="search-sp-info">
+                        <div class="search-sp-name">${sp.ten}</div>
+                        <div><span class="search-price-new">${sp.gia}</span><span class="search-price-old">${sp.cu}</span><span class="search-discount">${sp.sale}</span></div>
+                    </div></a>`).join('');
+
+                // Vẽ HTML Thương hiệu
+                boxTH.style.display = locTH.length ? 'block' : 'none';
+                document.getElementById('listThuongHieu').innerHTML = locTH.map(th => `<a href="${th.link}" class="search-brand-tag">${th.ten}</a>`).join('');
+            });
+
+            // 3. XỬ LÝ ENTER
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const val = input.value.trim().toLowerCase();
+                    if(!val) return alert('Vui lòng nhập từ khóa!');
+                    
+                    const coHang = dataSP.some(sp => sp.ten.toLowerCase().startsWith(val)) || dataTH.some(th => th.ten.toLowerCase().startsWith(val));
+                    alert(coHang ? `Tìm thấy kết quả bắt đầu bằng: "${val}"` : 'Cửa hàng không có sản phẩm/thương hiệu này!');
+                }
+            });
+
+            // 4. CLICK RA NGOÀI TỰ ẨN (Dùng closest cực gọn)
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.search-box')) drop.style.display = 'none';
+            });
+        });
+        </script>
+
+
+
+
+        <!-- LOGIN -->
+       <div class="right-group">
+            <a href="Trang đk tv.html" class="btn" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 5px;">
+                <i class="fa fa-user"></i>
+                <span id="user-text">Đăng nhập / Đăng ký Hội Cam</span>
+            </a>
+
+            <a href="cart.html" class="cart" style="text-decoration: none; color: inherit; margin-left: 20px; display: flex; align-items: center; gap: 5px;">
+                <i class="fa fa-shopping-bag"></i>
+                <span id="cart-count">Giỏ hàng 0 sản phẩm</span>
+            </a>
+        </div>
+</div>
+
+    </div>
+
+</div>
+
+
+<!-- JS -->
+<script>
+// đăng nhập giả lập
+function login() {
+    let name = prompt("Nhập tên của bạn:");
+    if(name) {
+        document.getElementById("user-text").innerText = "Xin chào, " + name;
+    }
+}
+
+
+// giỏ hàng giả lập
+let count = 0;
+function addCart() {
+    count++;
+    document.getElementById("cart-count").innerText = "Giỏ hàng " + count + " sản phẩm";
+}
+</script>
+
+</body>
+</html>
+
+<!--DANH MỤC-->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ================= CÀI ĐẶT CHUNG ================= */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f5f5f5; }
+        :root {
+            --orange-main: #ff6600; /* Màu cam chuẩn */
+            --bg-sidebar: #f7f7f7;
+            --text-dark: #333;
+            --text-light: #555;
+            --border-line: #eaeaea;
+        }
+
+        /* ================= THANH MENU CAM CHÍNH ================= */
+        .header-nav {
+            background-color: var(--orange-main);
+            height: 48px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-container {
+            width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* Dàn đều các mục */
+            position: relative; /* Chuẩn để thả Mega Menu */
+        }
+
+        /* Gói từng nút. Nút nào có Mega Menu thì position: static. Nút menu nhỏ thì position: relative */
+        .nav-item-wrap { height: 100%; display: flex; align-items: center; cursor: pointer; }
+        .nav-item-wrap.has-mega { position: static; }
+        .nav-item-wrap.has-simple { position: relative; }
+
+        .nav-item {
+            color: #fff; text-decoration: none; font-weight: bold; font-size: 14px;
+            padding: 0 15px; height: 100%; display: flex; align-items: center; text-transform: uppercase;
+            transition: 0.2s; gap: 6px;
+        }
+        .nav-item:hover { color: #ffe0b2; }
+        .nav-item i { font-size: 15px; }
+
+        /* ================= 1. BẢNG MEGA MENU (DANH MỤC) ================= */
+        .mega-menu {
+            position: absolute; top: 48px; left: 0; width: 100%;
+            background-color: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex; min-height: 450px; visibility: hidden; opacity: 0; transition: 0.2s; z-index: 1000;
+            border: 1px solid var(--border-line); border-top: none;
+        }
+        .nav-item-wrap.has-mega:hover .mega-menu { visibility: visible; opacity: 1; }
+
+        /* Cột Sidebar Trái Mega Menu */
+        .mega-sidebar { width: 240px; background-color: var(--bg-sidebar); border-right: 1px solid var(--border-line); }
+        .mega-sidebar ul { list-style: none; padding: 0; margin: 0; }
+        .mega-tab { padding: 12px 20px; font-size: 14px; color: var(--text-dark); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-line); }
+        .mega-tab i { font-size: 12px; color: transparent; }
+        .mega-tab:hover, .mega-tab.active { background-color: #fff; color: var(--orange-main); font-weight: bold; }
+        .mega-tab:hover i, .mega-tab.active i { color: var(--orange-main); }
+
+        /* Cột Phải Mega Menu */
+        .mega-content { flex: 1; padding: 20px 30px; background-color: #fff; }
+        .mega-pane { display: none; }
+        .mega-pane.active { display: block; animation: fadeIn 0.3s; }
+        .mega-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px; align-items: start; }
+        .menu-group { margin-bottom: 25px; }
+        .menu-group h4 { font-size: 13px; font-weight: bold; color: #000; text-transform: uppercase; margin: 0 0 12px 0; }
+        .menu-group ul { list-style: none; padding: 0; margin: 0; }
+        .menu-group li { margin-bottom: 10px; }
+        .menu-group a { text-decoration: none; color: var(--text-light); font-size: 13px; }
+        .menu-group a:hover { color: var(--orange-main); }
+
+        /* ================= 2. MENU THẢ XUỐNG NHỎ (CÁC MỤC CÒN LẠI) ================= */
+        .simple-dropdown {
+            position: absolute; top: 48px; left: 0; min-width: 200px;
+            background: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            visibility: hidden; opacity: 0; transition: 0.2s; z-index: 999;
+            border: 1px solid var(--border-line); border-top: none;
+        }
+        .nav-item-wrap.has-simple:hover .simple-dropdown { visibility: visible; opacity: 1; }
+        .simple-dropdown ul { list-style: none; padding: 0; margin: 0; }
+        .simple-dropdown li { border-bottom: 1px solid var(--border-line); }
+        .simple-dropdown li:last-child { border-bottom: none; }
+        .simple-dropdown a { display: block; padding: 12px 15px; color: var(--text-dark); text-decoration: none; font-size: 13px; font-weight: normal; }
+        .simple-dropdown a:hover { color: var(--orange-main); background-color: #fff9f5; padding-left: 20px; transition: 0.2s; }
+
+        /* Form Tra Cứu Đơn Hàng */
+        .order-form { padding: 15px; min-width: 250px; right: 0; left: auto; }
+        .order-form input { width: 100%; padding: 8px 10px; margin-bottom: 10px; border: 1px solid #ccc; box-sizing: border-box; outline: none; font-size: 13px;}
+        .order-form input:focus { border-color: var(--orange-main); }
+        .order-form button { width: 100%; padding: 10px; background-color: var(--orange-main); color: #fff; border: none; font-weight: bold; cursor: pointer; }
+        .order-form button:hover { background-color: #e65c00; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f5f5f5; }
+        :root {
+            --orange-main: #ff6600; 
+            --text-dark: #333;
+            --border-line: #eaeaea;
+        }
+
+        .header-nav {
+            background-color: var(--orange-main);
+            height: 48px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-container {
+            width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between; 
+            position: relative;
+        }
+
+        .nav-item-wrap { height: 100%; display: flex; align-items: center; cursor: pointer; position: relative; }
+
+        .nav-item {
+            color: #fff; text-decoration: none; font-weight: bold; font-size: 14px;
+            padding: 0 15px; height: 100%; display: flex; align-items: center; text-transform: uppercase;
+            transition: 0.2s; gap: 6px;
+        }
+        .nav-item:hover { color: #ffe0b2; }
+        .nav-item i { font-size: 15px; }
+
+
+        .simple-dropdown {
+            position: absolute; top: 48px; left: 0; min-width: 220px;
+            background: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            visibility: hidden; opacity: 0; transition: 0.2s; z-index: 999;
+            border: 1px solid var(--border-line); border-top: none;
+        }
+        
+        .nav-item-wrap:hover .simple-dropdown { visibility: visible; opacity: 1; }
+        
+        .simple-dropdown ul { list-style: none; padding: 0; margin: 0; }
+        .simple-dropdown li { border-bottom: 1px solid var(--border-line); }
+        .simple-dropdown li:last-child { border-bottom: none; }
+        .simple-dropdown a { display: block; padding: 12px 15px; color: var(--text-dark); text-decoration: none; font-size: 13px; font-weight: normal; }
+        .simple-dropdown a:hover { color: var(--orange-main); background-color: #fff9f5; padding-left: 20px; transition: 0.2s; }
+
+    </style>
+</head>
+<body>
+
+    <header class="header-nav">
+        <div class="nav-container">
+            
+            <div class="nav-item-wrap">
+                <a href="topbar.html" class="nav-item"><i class="fa-solid fa-house"></i> TRANG CHỦ</a>
+            </div>
+
+            <div class="nav-item-wrap">
+                <a href="https://www.guardian.com.vn/chong-nang-chao-he?utm_source=website&utm_medium=ThematicZone&utm_campaign=LL04-Guardian" class="nav-item">🔥 KHUYẾN MÃI HOT 🔥 <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                <div class="simple-dropdown">
+                    <ul>
+                        <li><a href="#">Flash Sale Giờ Vàng</a></li>
+                        <li><a href="#">Mua 1 Tặng 1</a></li>
+                        <li><a href="#">Giảm giá lên đến 50%</a></li>
+                        <li><a href="#">Kho Voucher</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nav-item-wrap">
+                <a href="index.html" class="nav-item">CHĂM SÓC DA <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                <div class="simple-dropdown">
+                    <ul>
+                        <li><a href="index.html">Sữa rửa mặt</a></li>
+                        <li><a href="index.html">Toner / Nước hoa hồng</a></li>
+                        <li><a href="index.html">Serum đặc trị</a></li>
+                        <li><a href="index.html">Kem dưỡng ẩm</a></li>
+                        <li><a href="index.html">Kem chống nắng</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nav-item-wrap">
+                <a href="#" class="nav-item">TRANG ĐIỂM <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                <div class="simple-dropdown">
+                    <ul>
+                        <li><a href="index.html">Trang điểm Mặt</a></li>
+                        <li><a href="index.html">Trang điểm Mắt</a></li>
+                        <li><a href="index.html">Trang điểm Môi</a></li>
+                        <li><a href="index.html">Dụng cụ trang điểm</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nav-item-wrap">
+                <a href="Trangtv.html" class="nav-item">GIỚI THIỆU</a>
+            </div>
+
+            <div class="nav-item-wrap">
+                <a href="lien-he.html" class="nav-item">LIÊN HỆ</a>
+            </div>
+
+        </div>
+    </header>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+
+        :root {
+            --primary: #ff6600; 
+            --primary-light: #ffa64d;
+            --primary-fade: #fff2e6; 
+            --text-dark: #333333; 
+            --bg-white: #ffffff; 
+        }
+
+        body { font-family: 'Nunito', sans-serif; margin: 0; padding: 0; background: var(--bg-white); color: var(--text-dark); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; margin: 0; }
+
+
+        .hero-section {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+
+            background: url('https://loop.com.vn/storage/guardian-web-banner.jpg') center/cover no-repeat;
+        }
+
+        .hero-overlay { 
+            position: absolute; 
+            inset: 0; 
+            background: rgba(0, 0, 0, 0.2); 
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; padding: 0 20px; animation: fadeInUp 1s ease; }
+        
+        .hero-content h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero-content p { font-size: 1.2rem; font-weight: 600; line-height: 1.6; text-shadow: 1px 1px 5px rgba(0,0,0,0.5); }
+
+        .about-section {
+            position: relative;
+            color: white;
+            padding: 80px 20px;
+            background: url('https://images.unsplash.com/photo-1596462502278-27bf85033e5a?auto=format&fit=crop&q=80') center/cover no-repeat;
+            text-align: center;
+        }
+        .about-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255, 102, 0, 0.9), rgba(255, 140, 26, 0.8)); z-index: 1; }
+        .about-content { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; animation: fadeInUp 1s ease; }
+        
+        .about-content h2 { font-size: 2.5rem; color: #fff; margin-bottom: 30px; position: relative; display: inline-block; padding-bottom: 15px; text-shadow: 1px 1px 4px rgba(0,0,0,0.1); }
+        .about-content h2::after { content: ''; width: 60px; height: 4px; background: #fff; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); border-radius: 2px; }
+        
+        .story-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: justify;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .story-box h3 { color: #ffe0b2; font-size: 1.4rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .story-box p { font-size: 1.05rem; color: #fff; line-height: 1.8; margin: 0; }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .mv-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: left;
+            transition: transform 0.3s;
+        }
+        .mv-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.15); }
+        .mv-card h3 { color: #ffe0b2; font-size: 1.4rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .mv-card p { font-size: 1.05rem; color: #fff; line-height: 1.7; margin: 0; }
+        /* ================================================================ */
+
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .feature-item { display: flex; flex-direction: column; align-items: center; text-align: center; background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.3); transition: 0.3s; }
+        .feature-item:hover { background: rgba(255,255,255,0.2); transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .feature-icon { color: var(--primary); background: #fff; font-size: 1.8rem; margin-bottom: 20px; border-radius: 50%; width: 70px; height: 70px; display: flex; justify-content: center; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .feature-info h4 { font-size: 1.2rem; margin-bottom: 5px; color: #fff; }
+        .feature-info p { margin: 0; font-size: 0.95rem; color: #fff; line-height: 1.6; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--text-dark); display: inline-block; position: relative; }
+        .section-title h2 span { color: var(--primary); }
+
+        .team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+
+        .team-card { width: calc(33.333% - 20px); min-width: 280px; max-width: 320px; background: #fff; border-radius: 20px; box-shadow: 0 10px 25px rgba(255, 102, 0, 0.08); transition: 0.4s; position: relative; border: 1px solid var(--primary-fade); border-top: 5px solid var(--primary); }
+        .team-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(255, 102, 0, 0.15); }
+        
+        .member-info { padding: 40px 20px; text-align: center; }
+        .member-name { font-size: 1.4rem; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+        .member-role { color: var(--primary); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; }
+        
+        .member-mssv { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-fade); padding: 8px 18px; border-radius: 30px; font-size: 0.95rem; font-weight: 700; color: var(--primary); border: 1px solid var(--primary-light); }
+        .member-mssv i { color: var(--primary); }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 992px) { .feature-grid { grid-template-columns: 1fr; } .team-card { width: calc(50% - 15px); } .mv-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .team-card { width: 100%; } .hero-content h1 { font-size: 2.5rem; } .story-box { padding: 25px 20px; } }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Hành Trình Tôn Vinh Sắc Đẹp</h1>
+        </div>
+    </header>
+
+    <section class="about-section">
+        <div class="about-overlay"></div>
+        <div class="about-content">
+            <h2> VỀ CHÚNG TÔI</h2>
+            
+            <div class="story-box">
+                <h3><i class="fa-solid fa-book-open-reader"></i> Giá Trị Cốt Lõi</h3>
+                <p>Bắt nguồn từ khát khao đánh thức vẻ đẹp tiềm ẩn của mỗi người, hệ thống của chúng tôi ra đời không chỉ để phân phối mỹ phẩm, mà còn mong muốn trở thành người bạn đồng hành tin cậy trên hành trình chăm sóc bản thân của bạn. Chúng tôi tin rằng vẻ đẹp thực sự bắt nguồn từ sự tự tin, thấu hiểu làn da và biết cách yêu thương chính mình. Từng sản phẩm trên kệ hàng đều được đội ngũ chuyên gia chọn lọc kỹ lưỡng bằng cả sự tận tâm và chuyên môn khắt khe nhất.</p>
+            </div>
+
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <h3><i class="fa-solid fa-bullseye"></i> Sứ Mệnh</h3>
+                    <p>Mang đến những giải pháp chăm sóc sắc đẹp toàn diện, an toàn và hiệu quả. Chúng tôi cam kết cung cấp 100% sản phẩm chính hãng, đi kèm dịch vụ tư vấn chuyên sâu, giúp mỗi khách hàng dễ dàng tìm ra "chân ái" cho làn da và tỏa sáng theo cách riêng biệt của mình.</p>
+                </div>
+                <div class="mv-card">
+                    <h3><i class="fa-solid fa-eye"></i> Tầm Nhìn</h3>
+                    <p>Khát vọng trở thành nền tảng mua sắm mỹ phẩm trực tuyến hàng đầu và được yêu thích nhất tại Việt Nam. Chúng tôi hướng tới việc xây dựng một cộng đồng làm đẹp văn minh, nơi mọi tín đồ có thể an tâm gửi gắm niềm tin và không ngừng nâng tầm nhan sắc.</p>
+                </div>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="feature-info">
+                        <h4>100% Chính Hãng</h4>
+                        <p>Sản phẩm nhập khẩu trực tiếp từ các thương hiệu hàng đầu thế giới.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <div class="feature-info">
+                        <h4>Giao Hàng Siêu Tốc</h4>
+                        <p>Freeship toàn quốc, đóng gói cẩn thận, giao đến tận tay khách hàng.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+                    <div class="feature-info">
+                        <h4>Hỗ Trợ Tận Tâm 24/7</h4>
+                        <p>Đội ngũ chuyên viên sẵn sàng tư vấn lộ trình chăm sóc da chuẩn y khoa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section-title">
+            <h2>Đội Ngũ <span>Phát Triển</span></h2>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="member-info">
+                    <h3 class="member-name">Lâm Gia Nghi</h3>
+                    <div class="member-role">Thành Viên</div>
+                    <div class="member-mssv"><i class="fa-solid fa-id-badge"></i> 24641071</div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="member-info">
+                    <h3 class="member-name">Nguyễn Anh Thư</h3>
+                    <div class="member-role">Nhóm Trưởng</div>
+                    <div class="member-mssv"><i class="fa-solid fa-id-badge"></i> 24669611</div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="member-info">
+                    <h3 class="member-name">Ao Thanh Vân</h3>
+                    <div class="member-role">Thành Viên</div>
+                    <div class="member-mssv"><i class="fa-solid fa-id-badge"></i> 24634291</div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="member-info">
+                    <h3 class="member-name">Huỳnh Nguyễn Mỹ Tiên</h3>
+                    <div class="member-role">Thành Viên</div>
+                    <div class="member-mssv"><i class="fa-solid fa-id-badge"></i> 24657661</div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="member-info">
+                    <h3 class="member-name">Đinh Thị Thu Trang</h3>
+                    <div class="member-role">Thành Viên</div>
+                    <div class="member-mssv"><i class="fa-solid fa-id-badge"></i> 24664081</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+<!--FOOTER-->
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Cột 1: Logo + thông tin -->
+        <div class="footer-col company">
+            <img src="../images/LOGO.png" alt="Guardian" class="logo">
+
+            <p><b>CÔNG TY TNHH MTV THƯƠNG MẠI <BR> VÀ ĐẦU TƯ LIÊN Á CHÂU</b></p>
+            <p>Giấy chứng nhận đăng ký doanh <BR> nghiệp số 0310618188</p>
+            <p>Tự sở chính: L2-VP-01, 346 Bến Vân Đồn, TP.HCM</p>
+            <p>Hotline: <span class="hotline">19004449</span></p>
+
+            
+        </div>
+
+        <!-- Cột 2: mạng xã hội + app -->
+        <div class="footer-col social">
+            <h3>Theo dõi chúng tôi</h3>
+            <div class="social-icons">
+
+    <div class="social-icons">
+    <a href="https://www.facebook.com/guardianvn" target="_blank">
+        <img src="../images/FB.JPG">
+    </a>
+
+    <a href="https://www.instagram.com/guardianvn" target="_blank">
+        <img src="../images/IG.JPG">
+    </a>
+
+    <a href="https://www.youtube.com/@guardianvietnam" target="_blank">
+        <img src="../images/YT.JPG">
+    </a>
+
+    <a href="https://www.tiktok.com/@guardianvietnam" target="_blank">
+        <img src="../images/TT.jpg">
+    </a>
+</div>
+
+</div>
+
+            <h3>Tải App Ngay</h3>
+            <img src="../images/QR.JPG" class="qr">
+
+            <div class="app">
+                <a href="#"><img src="../images/ggplay_logo.png"></a>
+                <a href="#"><img src="../images/appstore.png"></a>
+            </div>
+        </div>
+
+        <!-- Cột 3 -->
+        <div class="footer-col">
+            <h3>Về chúng tôi</h3>
+            <ul>
+                <li><a href="Trangtv.html">Giới thiệu</a></li>
+                <li><a href="lien-he.html">Liên hệ</a></li>
+                <li><a href="lien-he.html">Địa chỉ cửa hàng</a></li>
+            </ul>
+        </div>
+
+        <!-- Cột 4 -->
+        <div class="footer-col">
+            <h3>Chính sách</h3>
+            <ul>
+                <li><a href="https://www.guardian.com.vn/guardian-policy/chinh-sach">Chính sách và quy định chung</a></li>
+                <li><a href="https://www.guardian.com.vn/guardian-policy/quy-dinh-thanh-toan">Quy định thanh toán</a></li>
+                <li><a href="https://www.guardian.com.vn/guardian-policy/chinh-sach-van-chuyen">Chính sách vận chuyển</a></li>
+                <li><a href="https://www.guardian.com.vn/guardian-policy/chinh-sach-doi-tra">Chính sách đổi trả</a></li>
+                <li><a href="https://www.guardian.com.vn/guardian-policy/bao-mat-thong-tin">Bảo mật thông tin</a></li>
+                <li><a href="https://www.guardian.com.vn/guardian-policy/huong-dan-mua-hang">Hướng dẫn mua hàng</a></li>
+                <li><a href="https://www.guardian.com.vn/guardian-policy/chinh-sach">Xuất hóa đơn</a></li>
+                <li><a href="https://www.guardian.com.vn/guardian-policy/chinh-sach">Điều khoản sử dụng</a></li>
+            </ul>
+        </div>
+
+    </div>
+</footer>
+
+<STYLE>
+    .footer{
+    background:#f3f3f3;
+    padding:40px 0;
+    font-family:Arial;
+}
+
+.footer-container{
+    width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+}
+
+.footer-col{
+    width:25%;
+}
+
+.footer-col h3{
+    margin-bottom:15px;
+}
+
+.footer-col ul{
+    list-style:none;
+    padding:0;
+}
+
+.footer-col ul li{
+    margin:8px 0;
+}
+
+.footer-col ul li a{
+    text-decoration:none;
+    color:#333;
+}
+
+.footer-col ul li a:hover{
+    color:orange;
+}
+
+.logo{
+    width:140px;
+    margin-bottom:10px;
+}
+
+.social-icons img{
+    width:28px;
+    margin-right:10px;
+}
+
+.qr{
+    width:100px;
+    margin:10px 0;
+}
+
+.app img{
+    width:120px;
+    margin:5px 0;
+}
+
+.hotline{
+    color:orange;
+    font-weight:bold;
+}
+
+.bct{
+    width:180px;
+    margin-top:10px;
+}
+
+.social-icons{
+    display:flex;
+    gap:10px;
+}
+
+.social-icons img{
+    width:30px;
+}
+</STYLE>
+</body>

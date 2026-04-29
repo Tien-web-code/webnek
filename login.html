@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Nhập - Guardian Beauty Shop</title>
+  <link rel="stylesheet" href="./assets/css/main.css">
+  <link rel="stylesheet" href="./assets/font/font-awesome-pro-v6-6.2.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* ===== HEADER ===== */
+    .top-bar {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 8px;
+      font-size: 13px;
+    }
+
+    .header {
+      background: white;
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .header-main {
+      max-width: 1130px;
+      margin: 0 auto;
+      padding: 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img { height: 50px; }
+
+    .header-middle-right-list {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .header-middle-right-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #333;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .header-middle-right-item i {
+      font-size: 18px;
+      color: white;
+    }
+
+    .cart-icon-menu {
+      position: relative;
+    }
+
+    .count-product-cart {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ff6600;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    /* ===== NAV MENU ===== */
+    .header-nav {
+      background-color: #ff6600;
+      height: 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-container {
+      width: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .nav-item-wrap { 
+      height: 100%; 
+      display: flex; 
+      align-items: center; 
+      cursor: pointer; 
+      position: relative; 
+    }
+
+    .nav-item {
+      color: #fff; 
+      text-decoration: none; 
+      font-weight: bold; 
+      font-size: 14px;
+      padding: 0 15px; 
+      height: 100%; 
+      display: flex; 
+      align-items: center; 
+      text-transform: uppercase;
+      transition: 0.2s; 
+      gap: 6px;
+    }
+
+    .nav-item:hover { color: #ffe0b2; }
+
+    .simple-dropdown {
+      position: absolute; 
+      top: 48px; 
+      left: 0; 
+      min-width: 220px;
+      background: #fff; 
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      visibility: hidden; 
+      opacity: 0; 
+      transition: 0.2s; 
+      z-index: 999;
+      border: 1px solid #eee; 
+      border-top: none;
+    }
+
+    .nav-item-wrap:hover .simple-dropdown { visibility: visible; opacity: 1; }
+
+    .simple-dropdown ul { list-style: none; padding: 0; margin: 0; }
+    .simple-dropdown li { border-bottom: 1px solid #eee; }
+    .simple-dropdown li:last-child { border-bottom: none; }
+    .simple-dropdown a { display: block; padding: 12px 15px; color: #333; text-decoration: none; font-size: 13px; }
+    .simple-dropdown a:hover { color: #ff6600; background-color: #fff9f5; padding-left: 20px; }
+
+    /* ===== LOGIN PAGE ===== */
+    .login-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .login-container {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      max-width: 450px;
+      width: 100%;
+      padding: 40px;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .login-header h2 {
+      font-size: 28px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .login-header p {
+      color: #888;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s;
+      font-family: Arial, sans-serif;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #ff6600;
+      box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+    }
+
+    .form-message {
+      color: #e74c3c;
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .form-message.show { display: block; }
+
+    .checkbox {
+      margin-right: 8px;
+    }
+
+    .form-checkbox {
+      font-size: 13px;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .form-checkbox a {
+      color: #ff6600;
+      text-decoration: none;
+    }
+
+    .form-checkbox a:hover { text-decoration: underline; }
+
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #ff6600, #ff8a33);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(255, 102, 0, 0.3);
+    }
+
+    .form-submit:active { transform: translateY(0); }
+
+    .change-form-link {
+      text-align: center;
+      margin-top: 20px;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .change-form-link a {
+      color: #ff6600;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .change-form-link a:hover { text-decoration: underline; }
+
+    .form-content { display: none; }
+    .form-content.active { display: block; animation: slideIn 0.3s; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== FOOTER ===== */
+    .copyright-wrap {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .login-container { padding: 30px 20px; }
+      .login-header h2 { font-size: 22px; }
+      .header-middle-right-list { gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  IP25K - GIẢM NGAY 25K CHO ĐƠN HÀNG 99K &nbsp;&nbsp;&nbsp;&nbsp;
+  NHẬP MÃ T04FREESHIP20K - GIẢM NGAY 20K
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-main">
+    <div class="logo">
+      <img src="../images/LOGO3.png" alt="logo">
+    </div>
+    <div class="header-middle-right">
+      <ul class="header-middle-right-list">
+        <li class="header-middle-right-item">
+          <i class="fa-light fa-user"></i>
+          <span>Tài khoản</span>
+        </li>
+        <li class="header-middle-right-item" onclick="openCart()">
+          <div class="cart-icon-menu">
+            <i class="fa-light fa-basket-shopping"></i>
+            <span class="count-product-cart">0</span>
+          </div>
+          <span>Giỏ hàng</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- NAV MENU -->
+<header class="header-nav">
+  <div class="nav-container">
+    <div class="nav-item-wrap">
+      <a href="topbar.html" class="nav-item"><i class="fa-solid fa-house"></i> TRANG CHỦ</a>
+    </div>
+    <div class="nav-item-wrap">
+      <a href="km.html" class="nav-item">🔥 KHUYẾN MÃI HOT 🔥 <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+      <div class="simple-dropdown">
+        <ul>
+          <li><a href="fl.html">Flash Sale Giờ Vàng</a></li>
+          <li><a href="buy.html">Mua 2 Tặng 1</a></li>
+          <li><a href="sale.html">Giảm giá lên đến 50%</a></li>
+          <li><a href="voucher.html">Kho Voucher</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="nav-item-wrap">
+      <a href="index.html" class="nav-item">SẢN PHẨM <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+      <div class="simple-dropdown">
+        <ul>
+          <li><a href="srm.html">Sữa rửa mặt</a></li>
+          <li><a href="nuochoa.html">Toner / Nước hoa hồng</a></li>
+          <li><a href="sr.html">Serum đặc trị</a></li>
+          <li><a href="kemduongam.html">Kem dưỡng ẩm</a></li>
+          <li><a href="chongnang.html">Kem chống nắng</a></li>
+          <li><a href="trangdiem.html">Trang điểm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="nav-item-wrap">
+      <a href="Trangtv.html" class="nav-item">GIỚI THIỆU</a>
+    </div>
+    <div class="nav-item-wrap">
+      <a href="lien-he.html" class="nav-item">LIÊN HỆ</a>
+    </div>
+  </div>
+</header>
+
+<!-- LOGIN PAGE -->
+<div class="login-wrapper">
+  <div class="login-container">
+    
+    <!-- LOGIN FORM -->
+    <div class="form-content active" id="login-form">
+      <div class="login-header">
+        <h2>Đăng Nhập</h2>
+        <p>Chào mừng quay lại Guardian Beauty Shop</p>
+      </div>
+      <form class="login-form-content">
+        <div class="form-group">
+          <label for="phone-login" class="form-label">Số điện thoại</label>
+          <input id="phone-login" name="phone" type="text" placeholder="Nhập số điện thoại" class="form-control">
+          <span class="form-message phonelog-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="password-login" class="form-label">Mật khẩu</label>
+          <input id="password-login" name="password" type="password" placeholder="Nhập mật khẩu" class="form-control">
+          <span class="form-message password-login-error"></span>
+        </div>
+        <button type="button" class="form-submit" id="login-button">Đăng Nhập</button>
+      </form>
+      <div class="change-form-link">
+        Chưa có tài khoản? <a onclick="switchForm('signup')">Đăng ký ngay</a>
+      </div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div class="form-content" id="signup-form">
+      <div class="login-header">
+        <h2>Đăng Ký</h2>
+        <p>Tạo tài khoản mới để mua hàng</p>
+      </div>
+      <form class="signup-form-content">
+        <div class="form-group">
+          <label for="fullname" class="form-label">Họ và tên</label>
+          <input id="fullname" name="fullname" type="text" placeholder="VD: Nhật Sinh" class="form-control">
+          <span class="form-message fullname-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="phone-signup" class="form-label">Số điện thoại</label>
+          <input id="phone-signup" name="phone" type="text" placeholder="Nhập số điện thoại" class="form-control">
+          <span class="form-message phone-signup-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="password-signup" class="form-label">Mật khẩu</label>
+          <input id="password-signup" name="password" type="password" placeholder="Nhập mật khẩu" class="form-control">
+          <span class="form-message password-signup-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="password-confirm" class="form-label">Xác nhận mật khẩu</label>
+          <input id="password-confirm" name="password_confirmation" type="password" placeholder="Nhập lại mật khẩu" class="form-control">
+          <span class="form-message password-confirm-error"></span>
+        </div>
+        <div class="form-group">
+          <input class="checkbox" name="checkbox" type="checkbox" id="checkbox-signup">
+          <label for="checkbox-signup" class="form-checkbox">Tôi đồng ý với <a href="#" target="_blank">chính sách trang web</a></label>
+          <span class="form-message checkbox-error"></span>
+        </div>
+        <button type="button" class="form-submit" id="signup-button">Đăng Ký</button>
+      </form>
+      <div class="change-form-link">
+        Đã có tài khoản? <a onclick="switchForm('login')">Đăng nhập ngay</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="copyright-wrap">
+  <div>
+    <p>© 2024 - Guardian Beauty Shop. All rights reserved.</p>
+  </div>
+</div>
+
+<script>
+  // Chuyển đổi giữa form đăng nhập và đăng ký
+  function switchForm(formType) {
+    document.getElementById('login-form').classList.remove('active');
+    document.getElementById('signup-form').classList.remove('active');
+    
+    if (formType === 'login') {
+      document.getElementById('login-form').classList.add('active');
+    } else {
+      document.getElementById('signup-form').classList.add('active');
+    }
+  }
+
+  // Đăng nhập
+  document.getElementById('login-button').addEventListener('click', () => {
+    const phone = document.getElementById('phone-login').value.trim();
+    const password = document.getElementById('password-login').value.trim();
+    
+    let hasError = false;
+
+    if (!phone) {
+      document.querySelector('.phonelog-error').textContent = 'Vui lòng nhập số điện thoại!';
+      document.querySelector('.phonelog-error').classList.add('show');
+      hasError = true;
+    } else {
+      document.querySelector('.phonelog-error').classList.remove('show');
+    }
+
+    if (!password) {
+      document.querySelector('.password-login-error').textContent = 'Vui lòng nhập mật khẩu!';
+      document.querySelector('.password-login-error').classList.add('show');
+      hasError = true;
+    } else {
+      document.querySelector('.password-login-error').classList.remove('show');
+    }
+
+    if (hasError) return;
+
+    // Lấy dữ liệu người dùng từ localStorage
+    const users = JSON.parse(localStorage.getItem('users')) || [];
+    const user = users.find(u => u.phone === phone && u.password === password);
+
+    if (user) {
+      localStorage.setItem('currentuser', JSON.stringify(user));
+      alert('Đăng nhập thành công!');
+      window.location.href = 'index.html';
+    } else {
+      alert('Số điện thoại hoặc mật khẩu không chính xác!');
+    }
+  });
+
+  // Đăng ký
+  document.getElementById('signup-button').addEventListener('click', () => {
+    const fullname = document.getElementById('fullname').value.trim();
+    const phone = document.getElementById('phone-signup').value.trim();
+    const password = document.getElementById('password-signup').value.trim();
+    const passwordConfirm = document.getElementById('password-confirm').value.trim();
+    const checkbox = document.getElementById('checkbox-signup').checked;
+
+    let hasError = false;
+
+    if (!fullname) {
+      document.querySelector('.fullname-error').textContent = 'Vui lòng nhập họ tên!';
+      document.querySelector('.fullname-error').classList.add('show');
+      hasError = true;
+    } else {
+      document.querySelector('.fullname-error').classList.remove('show');
+    }
+
+    if (!phone) {
+      document.querySelector('.phone-signup-error').textContent = 'Vui lòng nhập số điện thoại!';
+      document.querySelector('.phone-signup-error').classList.add('show');
+      hasError = true;
+    } else {
+      document.querySelector('.phone-signup-error').classList.remove('show');
+    }
+
+    if (!password) {
+      document.querySelector('.password-signup-error').textContent = 'Vui lòng nhập mật khẩu!';
+      document.querySelector('.password-signup-error').classList.add('show');
+      hasError = true;
+    } else {
+      document.querySelector('.password-signup-error').classList.remove('show');
+    }
+
+    if (password !== passwordConfirm) {
+      document.querySelector('.password-confirm-error').textContent = 'Mật khẩu không khớp!';
+      document.querySelector('.password-confirm-error').classList.add('show');
+      hasError = true;
+    } else {
+      document.querySelector('.password-confirm-error').classList.remove('show');
+    }
+
+    if (!checkbox) {
+      document.querySelector('.checkbox-error').textContent = 'Vui lòng đồng ý với chính sách!';
+      document.querySelector('.checkbox-error').classList.add('show');
+      hasError = true;
+    } else {
+      document.querySelector('.checkbox-error').classList.remove('show');
+    }
+
+    if (hasError) return;
+
+    // Lưu tài khoản mới
+    const users = JSON.parse(localStorage.getItem('users')) || [];
+    const userExists = users.find(u => u.phone === phone);
+
+    if (userExists) {
+      alert('Số điện thoại đã được đăng ký!');
+      return;
+    }
+
+    const newUser = {
+      fullname,
+      phone,
+      password,
+      email: '',
+      address: '',
+      cart: []
+    };
+
+    users.push(newUser);
+    localStorage.setItem('users', JSON.stringify(users));
+    
+    alert('Đăng ký thành công! Vui lòng đăng nhập.');
+    switchForm('login');
+  });
+</script>
+
+</body>
+</html>

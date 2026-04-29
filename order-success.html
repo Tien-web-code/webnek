@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt hàng thành công - Guardian</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== CONFETTI ANIMATION ===== */
+    .confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ff7a00;
+      animation: confetti-fall 3s ease-in forwards;
+    }
+
+    @keyframes confetti-fall {
+      to {
+        transform: translateY(100vh) rotateZ(360deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti.pink { background: #ff1493; }
+    .confetti.yellow { background: #ffd700; }
+    .confetti.green { background: #22c55e; }
+    .confetti.blue { background: #3b82f6; }
+    .confetti.purple { background: #a855f7; }
+
+    /* ===== SUCCESS ANIMATION ===== */
+    .success-animation {
+      animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .checkmark {
+      animation: bounce 0.8s ease-in-out;
+    }
+
+    /* ===== STYLES ===== */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #22c55e;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .section-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #999;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 14px;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: #666;
+      font-weight: 500;
+    }
+
+    .info-value {
+      color: #222;
+      font-weight: 600;
+    }
+
+    .order-id {
+      background: linear-gradient(135deg, #fff9f5 0%, #ffe8d6 100%);
+      border: 2px solid #ff7a00;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .order-id p {
+      color: #666;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .order-id h3 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ff7a00;
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #ff7a00;
+      color: white;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      background: #e66000;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+    }
+
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #e0e0e0;
+      z-index: 0;
+    }
+
+    .timeline-item {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .timeline-dot {
+      width: 40px;
+      height: 40px;
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-item.active .timeline-dot {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: white;
+      box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.1);
+    }
+
+    .timeline-label {
+      font-size: 12px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .product-card {
+      display: flex;
+      gap: 12px;
+      background: #f9f9f9;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .product-card img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-info h4 {
+      font-weight: 600;
+      font-size: 14px;
+      color: #222;
+      margin-bottom: 6px;
+    }
+
+    .product-info p {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .price-breakdown {
+      background: #f9f9f9;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 13px;
+    }
+
+    .price-row.total {
+      padding: 12px 0;
+      border-top: 2px solid #ddd;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ff7a00;
+    }
+
+    .trust-section {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: white;
+      padding: 24px;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .trust-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .trust-section p {
+      font-size: 13px;
+      opacity: 0.95;
+      margin-bottom: 12px;
+    }
+
+    .support-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .support-link {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .support-link:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .countdown {
+      text-align: center;
+      color: #ff7a00;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .order-id h3 {
+        font-size: 20px;
+      }
+
+      .timeline {
+        flex-direction: column;
+      }
+
+      .timeline::before {
+        display: none;
+      }
+
+      .timeline-item {
+        margin-bottom: 20px;
+      }
+
+      .product-card {
+        flex-direction: column;
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- CONFETTI CONTAINER -->
+<div class="confetti-container" id="confetti-container"></div>
+
+<!-- MAIN CONTENT -->
+<div class="max-w-3xl mx-auto px-4 py-8 md:py-12">
+
+  <!-- SUCCESS HEADER -->
+  <div class="text-center mb-8 success-animation">
+    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 checkmark">
+      <span class="material-symbols-outlined text-6xl text-green-500" style="font-variation-settings:'FILL' 1;">check_circle</span>
+    </div>
+    
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Đặt hàng thành công!</h1>
+    <p class="text-gray-600 text-base md:text-lg">Cảm ơn bạn đã tin tưởng Guardian. Đơn hàng của bạn đang được xử lý.</p>
+  </div>
+
+  <!-- ORDER ID -->
+  <div class="order-id">
+    <p>MÃ ĐƠN HÀNG</p>
+    <h3 id="order-id">ORD-1234567890</h3>
+    <p style="margin-top: 8px; font-size: 11px; color: #666;">Kiểm tra đơn hàng của bạn bằng mã này</p>
+  </div>
+
+  <!-- ORDER STATUS TIMELINE -->
+  <div class="section-card">
+    <h2 class="section-title">
+      <span class="material-symbols-outlined">local_shipping</span>
+      Trạng thái đơn hàng
+    </h2>
+    
+    <div class="timeline">
+      <div class="timeline-item active">
+        <div class="timeline-dot">✓</div>
+        <div class="timeline-label">Đã đặt hàng</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">2</div>
+        <div class="timeline-label">Xác nhận</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">3</div>
+        <div class="timeline-label">Chuẩn bị</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">4</div>
+        <div class="timeline-label">Vận chuyển</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">5</div>
+        <div class="timeline-label">Giao hàng</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER INFO -->
+  <div class="section-card">
+    <h2 class="section-title">
+      <span class="material-symbols-outlined">person</span>
+      Thông tin khách hàng
+    </h2>
+    
+    <div id="customer-info" class="space-y-0">
+      <!-- Will be filled by JS -->
+    </div>
+  </div>
+
+  <!-- SHIPPING & PAYMENT INFO -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+    <!-- Shipping Method -->
+    <div class="section-card">
+      <h2 class="section-title">
+        <span class="material-symbols-outlined">local_shipping</span>
+        Giao hàng
+      </h2>
+      <div id="shipping-info" class="space-y-2">
+        <!-- Will be filled by JS -->
+      </div>
+    </div>
+
+    <!-- Payment Method -->
+    <div class="section-card">
+      <h2 class="section-title">
+        <span class="material-symbols-outlined">payment</span>
+        Thanh toán
+      </h2>
+      <div id="payment-info" class="space-y-2">
+        <!-- Will be filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAILS -->
+  <div class="section-card">
+    <h2 class="section-title">
+      <span class="material-symbols-outlined">shopping_cart</span>
+      Chi tiết đơn hàng
+    </h2>
+    
+    <div id="product-details" class="space-y-3">
+      <!-- Will be filled by JS -->
+    </div>
+
+    <!-- Price Breakdown -->
+    <div class="price-breakdown">
+      <div class="price-row">
+        <span>Tạm tính</span>
+        <span id="subtotal">0đ</span>
+      </div>
+      <div class="price-row">
+        <span>Phí giao hàng</span>
+        <span id="shipping-fee">0đ</span>
+      </div>
+      <div class="price-row">
+        <span>Khuyến mãi</span>
+        <span id="discount">-0đ</span>
+      </div>
+      <div class="price-row total">
+        <span>Tổng cộng</span>
+        <span id="total-price">0đ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST SECTION -->
+  <div class="trust-section">
+    <h3>✓ Đơn hàng được bảo vệ</h3>
+    <p>100% sản phẩm chính hãng • Đổi trả trong 30 ngày • Hỗ trợ 24/7</p>
+    
+    <div class="support-links">
+      <a href="tel:19004449" class="support-link">
+        <span class="material-symbols-outlined" style="font-size: 14px;">call</span>
+        1900 4449
+      </a>
+      <a href="#" class="support-link">
+        <span class="material-symbols-outlined" style="font-size: 14px;">mail</span>
+        Liên hệ hỗ trợ
+      </a>
+      <a href="#" class="support-link">
+        <span class="material-symbols-outlined" style="font-size: 14px;">help</span>
+        FAQ
+      </a>
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="flex gap-4 mt-8 flex-col">
+    <a href="index.html" class="btn btn-primary">
+      <span class="material-symbols-outlined">arrow_back</span>
+      Quay về trang chủ
+    </a>
+    <button class="btn" style="background: #f0f0f0; color: #222; width: 100%; justify-content: center;" onclick="printOrder()">
+      <span class="material-symbols-outlined">print</span>
+      In đơn hàng
+    </button>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown">
+    Quay về trang chủ trong <span id="countdown">15</span>s
+  </div>
+
+</div>
